@@ -1,80 +1,174 @@
+
 import type { Metadata } from 'next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Mail, Phone } from 'lucide-react';
+import { Mail, Phone, HelpCircle } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
+  description: 'Get in touch with ZeroCommerce Lite. We are here to help you with any questions or inquiries.',
 };
+
+const faqItems = [
+    {
+        question: "What is your return policy?",
+        answer: "We offer a 30-day return policy for unused items in their original packaging. Please visit our returns page for more detailed information and to initiate a return."
+    },
+    {
+        question: "How do I track my order?",
+        answer: "Once your order has shipped, you will receive an email with a tracking number and a link to the carrier's website where you can track your package."
+    },
+    {
+        question: "Do you ship internationally?",
+        answer: "Yes, we ship to most countries worldwide. Shipping costs and delivery times vary depending on the destination. Please proceed to checkout to see the options for your country."
+    },
+    {
+        question: "What materials do you use?",
+        answer: "We are committed to sustainability and use eco-friendly materials like organic cotton, recycled glass, and sustainable bamboo. You can find specific material information on each product page."
+    },
+    {
+        question: "How can I contact customer support?",
+        answer: "You can reach our customer support team by emailing us at support@zerocommerce.lite, calling us at +1 (234) 567-890, or by filling out the contact form on this page."
+    }
+]
 
 export default function ContactPage() {
   return (
-    <div className="container mx-auto px-4 py-12 md:py-20">
-      <div className="mb-12 text-center">
-        <h1 className="font-headline text-4xl md:text-6xl mb-2">Get in Touch</h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          We'd love to hear from you. Whether you have a question about our products, need assistance, or just want to say hello, feel free to reach out.
-        </p>
-      </div>
+    <div className="bg-background text-foreground">
+      {/* Hero Section */}
+      <section className="py-16 md:py-24 text-center bg-secondary/50">
+        <div className="container mx-auto px-4">
+          <h1 className="font-headline text-4xl md:text-6xl mb-2">Contact Us</h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            We'd love to hear from you. Whether you have a question about our products, need assistance, or just want to say hello, feel free to reach out.
+          </p>
+        </div>
+      </section>
 
-      <div className="grid md:grid-cols-5 gap-12">
-        <div className="md:col-span-2 space-y-8">
-            <div className="flex items-start gap-4">
-                <div className="bg-accent p-3 rounded-full">
-                    <Mail className="h-6 w-6 text-accent-foreground" />
+      {/* Contact Methods & Form Section */}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-4">
+            <div className="grid lg:grid-cols-5 gap-12">
+                {/* Contact Info */}
+                <div className="lg:col-span-2 space-y-8">
+                    <div>
+                        <h2 className="font-headline text-3xl mb-6">Contact Information</h2>
+                        <p className="text-muted-foreground mb-8">
+                            Fill out the form and our team will get back to you within 24 hours.
+                        </p>
+                    </div>
+                    <div className="flex items-start gap-4">
+                        <div className="bg-accent p-3 rounded-full flex-shrink-0">
+                            <Phone className="h-6 w-6 text-accent-foreground" />
+                        </div>
+                        <div>
+                            <h3 className="text-xl font-semibold">Phone</h3>
+                            <p className="text-muted-foreground">Mon-Fri from 9am to 5pm EST.</p>
+                            <a href="tel:+1234567890" className="text-primary hover:underline font-medium">
+                                +1 (234) 567-890
+                            </a>
+                        </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                        <div className="bg-accent p-3 rounded-full flex-shrink-0">
+                            <Mail className="h-6 w-6 text-accent-foreground" />
+                        </div>
+                        <div>
+                            <h3 className="text-xl font-semibold">Email</h3>
+                            <p className="text-muted-foreground">We'll get back to you in a flash.</p>
+                            <a href="mailto:support@zerocommerce.lite" className="text-primary hover:underline font-medium">
+                                support@zerocommerce.lite
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    <h3 className="text-xl font-semibold font-headline">Email</h3>
-                    <p className="text-muted-foreground">Our support team is here to help.</p>
-                    <a href="mailto:support@zerocommerce.lite" className="text-primary hover:underline">
-                        support@zerocommerce.lite
-                    </a>
-                </div>
-            </div>
-            <div className="flex items-start gap-4">
-                <div className="bg-accent p-3 rounded-full">
-                    <Phone className="h-6 w-6 text-accent-foreground" />
-                </div>
-                <div>
-                    <h3 className="text-xl font-semibold font-headline">Phone</h3>
-                    <p className="text-muted-foreground">Mon-Fri from 9am to 5pm.</p>
-                    <a href="tel:+1234567890" className="text-primary hover:underline">
-                        +1 (234) 567-890
-                    </a>
+                
+                {/* Contact Form */}
+                <div className="lg:col-span-3">
+                    <Card>
+                        <CardHeader>
+                        <CardTitle className="font-headline text-2xl">Send us a message</CardTitle>
+                        <CardDescription>We will get back to you as soon as possible.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                        <form className="space-y-4">
+                            <div className="space-y-2">
+                                <Label htmlFor="name">Name</Label>
+                                <Input id="name" placeholder="Your name" />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="email">Email</Label>
+                                <Input id="email" type="email" placeholder="Your email" />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="subject">Subject</Label>
+                                <Select>
+                                    <SelectTrigger id="subject">
+                                        <SelectValue placeholder="Select a subject" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="general">General Inquiry</SelectItem>
+                                        <SelectItem value="support">Product Support</SelectItem>
+                                        <SelectItem value="returns">Returns</SelectItem>
+                                        <SelectItem value="wholesale">Wholesale</SelectItem>
+                                        <SelectItem value="other">Other</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="message">Message</Label>
+                                <Textarea id="message" placeholder="Your message" rows={5} />
+                            </div>
+                            <Button type="submit" className="w-full" size="lg">
+                            Send Message
+                            </Button>
+                        </form>
+                        </CardContent>
+                    </Card>
                 </div>
             </div>
         </div>
-        <div className="md:col-span-3">
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl">Send us a message</CardTitle>
-              <CardDescription>We will get back to you as soon as possible.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Name</Label>
-                  <Input id="name" placeholder="Your name" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" placeholder="Your email" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea id="message" placeholder="Your message" rows={5} />
-                </div>
-                <Button type="submit" className="w-full">
-                  Send Message
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+      </section>
+      
+      {/* FAQ Section */}
+      <section className="py-16 md:py-24 bg-secondary/50">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="font-headline text-3xl md:text-4xl mb-4">Frequently Asked Questions</h2>
+            <p className="text-lg text-muted-foreground mb-12">
+              Have a question? We might have an answer. Check out our FAQ section below.
+            </p>
+          </div>
+          <div className="max-w-3xl mx-auto">
+            <Accordion type="single" collapsible className="w-full">
+              {faqItems.map((item, index) => (
+                <AccordionItem key={index} value={`item-${index}`}>
+                  <AccordionTrigger className="text-lg text-left font-semibold hover:no-underline">
+                    <div className="flex items-center gap-4">
+                      <HelpCircle className="h-6 w-6 text-primary flex-shrink-0" />
+                      {item.question}
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-base text-muted-foreground leading-relaxed pl-10">
+                    {item.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+          <div className="text-center mt-12">
+            <Button variant="outline" asChild>
+                <a href="#">View Full FAQ Page</a>
+            </Button>
+          </div>
         </div>
-      </div>
+      </section>
+
     </div>
   );
 }
