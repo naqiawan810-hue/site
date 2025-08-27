@@ -1,0 +1,52 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import type { Product } from '@/lib/types';
+import { Button } from './ui/button';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from './ui/card';
+import { useCart } from '@/context/cart-context';
+import { ShoppingCart } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+
+interface ProductCardProps {
+  product: Product;
+}
+
+export function ProductCard({ product }: ProductCardProps) {
+  const { addToCart } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = () => {
+    addToCart(product, 1);
+  };
+
+  return (
+    <Card className="flex h-full flex-col overflow-hidden transition-all duration-300 hover:shadow-lg">
+      <CardHeader className="p-0">
+        <Link href={`/product/${product.slug}`} className="block overflow-hidden">
+          <Image
+            src={product.images[0].src}
+            alt={product.images[0].alt}
+            width={600}
+            height={600}
+            className="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105"
+            data-ai-hint={product.images[0].aiHint}
+          />
+        </Link>
+      </CardHeader>
+      <CardContent className="flex-1 p-4">
+        <CardTitle className="mb-1 text-lg font-headline leading-tight">
+          <Link href={`/product/${product.slug}`}>{product.name}</Link>
+        </CardTitle>
+      </CardContent>
+      <CardFooter className="flex items-center justify-between p-4 pt-0">
+        <p className="text-lg font-semibold">${product.price.toFixed(2)}</p>
+        <Button onClick={handleAddToCart} size="sm">
+          <ShoppingCart className="mr-2 h-4 w-4" />
+          Add to Cart
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
