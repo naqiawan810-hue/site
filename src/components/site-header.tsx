@@ -14,8 +14,8 @@ import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/?category=all', label: 'Products' },
-  { href: '/?category=kitchen', label: 'Categories' },
+  { href: '/products', label: 'Products' },
+  { href: '/category', label: 'Categories' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -47,26 +47,23 @@ export function SiteHeader() {
     } else {
       params.delete('search');
     }
-    // if on a different page, navigate to home to show search results
-    if (pathname !== '/') {
-      router.push(`/?${params.toString()}`);
+    // if on a different page, navigate to products page to show search results
+    if (pathname !== '/products') {
+      router.push(`/products?${params.toString()}`);
     } else {
       // otherwise just update the query params
-      router.replace(`/?${params.toString()}`, { scroll: false });
+      router.replace(`/products?${params.toString()}`, { scroll: false });
     }
   };
 
   const getLinkClass = (href: string) => {
-    const isHome = href === '/';
-    const currentCategory = searchParams.get('category');
-
-    let isActive = isHome ? pathname === href && !currentCategory : pathname.startsWith(href.split('?')[0]);
+    const isProductsPage = pathname.startsWith('/products');
+    const isCategoryPage = pathname.startsWith('/category');
     
-    if(href.includes('?category=')) {
-        const linkCategory = new URLSearchParams(href.split('?')[1]).get('category');
-        isActive = currentCategory === linkCategory;
-        if(linkCategory === 'all' && pathname==='/' && currentCategory) isActive = true;
-    }
+    let isActive = pathname === href;
+
+    if (href === '/products' && isProductsPage) isActive = true;
+    if (href === '/category' && isCategoryPage) isActive = true;
 
     return cn('transition-colors hover:text-foreground/80', {
       'text-foreground': isActive,
@@ -155,7 +152,7 @@ export function SiteHeader() {
             <Button variant="ghost" className="relative h-9 w-9 p-0">
               <ShoppingCart className="h-5 w-5" />
               {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-foreground">
+                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                   {itemCount}
                 </span>
               )}

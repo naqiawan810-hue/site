@@ -42,8 +42,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   
   const breadcrumbLinks = [
     { name: 'Home', href: '/' },
-    { name: 'Products', href: '/?category=all' },
-    { name: product.category.charAt(0).toUpperCase() + product.category.slice(1).replace('-', ' '), href: `/?category=${product.category}` },
+    { name: 'Products', href: '/products' },
+    { name: product.category.charAt(0).toUpperCase() + product.category.slice(1).replace('-', ' '), href: `/products?category=${product.category}` },
     { name: product.name },
   ];
 
