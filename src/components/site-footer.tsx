@@ -22,10 +22,10 @@ export function SiteFooter() {
           <div>
             <h4 className="font-headline text-lg mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/about" className="text-muted-foreground hover:text-primary">About Us</Link></li>
-              <li><Link href="/contact" className="text-muted-foreground hover:text-primary">Contact</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-primary">FAQ</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-primary">Shipping & Returns</Link></li>
+              <li><Link href="/about" className="text-muted-foreground hover:text-primary-foreground">About Us</Link></li>
+              <li><Link href="/contact" className="text-muted-foreground hover:text-primary-foreground">Contact</Link></li>
+              <li><Link href="#" className="text-muted-foreground hover:text-primary-foreground">FAQ</Link></li>
+              <li><Link href="#" className="text-muted-foreground hover:text-primary-foreground">Shipping & Returns</Link></li>
             </ul>
           </div>
 
@@ -43,10 +43,10 @@ export function SiteFooter() {
           <div>
             <h4 className="font-headline text-lg mb-4">Follow Us</h4>
             <div className="flex space-x-4 mb-6">
-                <Link href="#" className="text-muted-foreground hover:text-primary"><Facebook /></Link>
-                <Link href="#" className="text-muted-foreground hover:text-primary"><Twitter /></Link>
-                <Link href="#" className="text-muted-foreground hover:text-primary"><Instagram /></Link>
-                <Link href="#" className="text-muted-foreground hover:text-primary"><Linkedin /></Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary-foreground"><Facebook /></Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary-foreground"><Twitter /></Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary-foreground"><Instagram /></Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary-foreground"><Linkedin /></Link>
             </div>
             <h4 className="font-headline text-lg mb-4">Payment Methods</h4>
              <div className="flex space-x-2">

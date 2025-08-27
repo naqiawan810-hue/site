@@ -45,7 +45,7 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="py-16 md:py-24 bg-background">
+    <section id="testimonials" className="py-16 md:py-24 bg-secondary/30">
       <div className="container mx-auto px-4">
         <h2 className="font-headline text-3xl md:text-4xl text-center mb-12">What Our Customers Say</h2>
         <Carousel
@@ -76,7 +76,7 @@ export function Testimonials() {
                             <Star
                               key={i}
                               className={`h-5 w-5 ${
-                                i < testimonial.rating ? 'text-primary fill-primary' : 'text-muted-foreground/50'
+                                i < testimonial.rating ? 'text-yellow-400 fill-yellow-400' : 'text-muted-foreground/50'
                               }`}
                             />
                           ))}

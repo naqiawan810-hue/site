@@ -79,7 +79,7 @@ export function HeroSection() {
           <p className="text-lg md:text-2xl mb-8 opacity-90">
             {slides[currentSlide].subheading}
           </p>
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
             <Link href={slides[currentSlide].href}>{slides[currentSlide].cta}</Link>
           </Button>
         </div>

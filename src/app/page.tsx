@@ -78,18 +78,18 @@ export default function Home() {
                     data-ai-hint={cat.aiHint}
                   />
                 </div>
-                <h3 className="font-headline text-xl capitalize transition-colors group-hover:text-primary">{cat.name.replace('-', ' ')}</h3>
+                <h3 className="font-headline text-xl capitalize transition-colors group-hover:text-primary-foreground">{cat.name.replace('-', ' ')}</h3>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="promotional-banner" className="bg-accent text-accent-foreground py-20">
+      <section id="promotional-banner" className="bg-secondary text-secondary-foreground py-20">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-headline text-3xl md:text-4xl mb-4">Seasonal Sale!</h2>
           <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto">Embrace the new season with our latest collection. Get up to 30% off on selected items. Don't miss out!</p>
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
             <Link href="/?category=home-decor">Shop Now</Link>
           </Button>
         </div>
@@ -149,7 +149,7 @@ export default function Home() {
         </div>
       </section>
       
-      <section id="brand-story" className="py-16 md:py-24 bg-secondary/30">
+      <section id="brand-story" className="py-16 md:py-24 bg-secondary/50">
         <div className="container mx-auto px-4 text-center max-w-4xl">
             <h2 className="font-headline text-3xl md:text-4xl mb-4">Our Story</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
@@ -168,7 +168,7 @@ export default function Home() {
           </p>
           <form className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
             <Input type="email" placeholder="Enter your email" className="h-12 text-base flex-1" />
-            <Button type="submit" size="lg" className="h-12">Subscribe</Button>
+            <Button type="submit" size="lg" className="h-12 bg-primary text-primary-foreground hover:bg-primary/90">Subscribe</Button>
           </form>
           <p className="text-xs text-muted-foreground mt-4">We respect your privacy. Unsubscribe at any time.</p>
         </div>

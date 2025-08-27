@@ -47,7 +47,7 @@ export function ProductCard({ product }: ProductCardProps) {
             <Star
               key={i}
               className={`h-4 w-4 ${
-                i < Math.round(product.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/30'
+                i < Math.round(product.rating) ? 'text-yellow-400 fill-yellow-400' : 'text-muted-foreground/30'
               }`}
             />
           ))}
@@ -56,7 +56,7 @@ export function ProductCard({ product }: ProductCardProps) {
       </CardContent>
       <CardFooter className="flex items-center justify-between p-4 pt-0">
         <p className="text-lg font-semibold">${product.price.toFixed(2)}</p>
-        <Button onClick={handleAddToCart} size="sm">
+        <Button onClick={handleAddToCart} size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
           <ShoppingCart className="mr-2 h-4 w-4" />
           Add to Cart
         </Button>
