@@ -13,6 +13,7 @@ export const products: Product[] = [
       { src: 'https://picsum.photos/seed/mug2/600/600', alt: 'Side view of the mug', aiHint: 'ceramic mug side' },
       { src: 'https://picsum.photos/seed/mug3/600/600', alt: 'Mug with coffee', aiHint: 'mug coffee' },
     ],
+    rating: 4.8,
   },
   {
     id: '2',
@@ -25,6 +26,7 @@ export const products: Product[] = [
       { src: 'https://picsum.photos/seed/lamp1/600/600', alt: 'Minimalist desk lamp on a desk', aiHint: 'desk lamp' },
       { src: 'https://picsum.photos/seed/lamp2/600/600', alt: 'Lamp shining on a book', aiHint: 'desk lamp book' },
     ],
+    rating: 4.9,
   },
   {
     id: '3',
@@ -37,6 +39,7 @@ export const products: Product[] = [
       { src: 'https://picsum.photos/seed/vase1/600/600', alt: 'Recycled glass vase', aiHint: 'glass vase' },
       { src: 'https://picsum.photos/seed/vase2/600/600', alt: 'Vase with flowers', aiHint: 'vase flowers' },
     ],
+    rating: 4.7,
   },
   {
     id: '4',
@@ -49,6 +52,7 @@ export const products: Product[] = [
       { src: 'https://picsum.photos/seed/blanket1/600/600', alt: 'Folded cotton throw blanket', aiHint: 'cotton blanket' },
       { src: 'https://picsum.photos/seed/blanket2/600/600', alt: 'Blanket draped over a sofa', aiHint: 'blanket sofa' },
     ],
+    rating: 4.9,
   },
   {
     id: '5',
@@ -60,6 +64,7 @@ export const products: Product[] = [
     images: [
       { src: 'https://picsum.photos/seed/tray1/600/600', alt: 'Bamboo serving tray', aiHint: 'bamboo tray' },
     ],
+    rating: 4.6,
   },
   {
     id: '6',
@@ -72,6 +77,7 @@ export const products: Product[] = [
       { src: 'https://picsum.photos/seed/journal1/600/600', alt: 'Leather-bound journal', aiHint: 'leather journal' },
       { src: 'https://picsum.photos/seed/journal2/600/600', alt: 'Open journal with a pen', aiHint: 'open journal' },
     ],
+    rating: 4.8,
   },
   {
     id: '7',
@@ -83,6 +89,7 @@ export const products: Product[] = [
     images: [
       { src: 'https://picsum.photos/seed/candle1/600/600', alt: 'Scented soy candle in a glass jar', aiHint: 'soy candle' },
     ],
+    rating: 4.7,
   },
   {
     id: '8',
@@ -94,6 +101,7 @@ export const products: Product[] = [
     images: [
       { src: 'https://picsum.photos/seed/coasters1/600/600', alt: 'Set of four walnut wood coasters', aiHint: 'wood coasters' },
     ],
+    rating: 4.9,
   },
   {
     id: '9',
@@ -105,6 +113,7 @@ export const products: Product[] = [
     images: [
       { src: 'https://picsum.photos/seed/bottle1/600/600', alt: 'Stainless steel water bottle', aiHint: 'water bottle' },
     ],
+    rating: 4.9,
   },
   {
     id: '10',
@@ -116,6 +125,7 @@ export const products: Product[] = [
     images: [
       { src: 'https://picsum.photos/seed/tote1/600/600', alt: 'Linen tote bag', aiHint: 'linen tote' },
     ],
+    rating: 4.8,
   },
   {
     id: '11',
@@ -128,6 +138,7 @@ export const products: Product[] = [
       { src: 'https://picsum.photos/seed/planter1/600/600', alt: 'White ceramic planter pot', aiHint: 'ceramic planter' },
       { src: 'https://picsum.photos/seed/planter2/600/600', alt: 'Planter with a small plant', aiHint: 'planter plant' },
     ],
+    rating: 4.7,
   },
   {
     id: '12',
@@ -139,6 +150,7 @@ export const products: Product[] = [
     images: [
       { src: 'https://picsum.photos/seed/mat1/600/600', alt: 'Grey felt desk mat', aiHint: 'desk mat' },
     ],
+    rating: 4.8,
   },
 ];
 

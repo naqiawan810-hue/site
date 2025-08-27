@@ -10,6 +10,7 @@ export interface Product {
     alt: string;
     aiHint: string;
   }[];
+  rating: number;
 }
 
 export interface CartItem {

@@ -1,14 +1,62 @@
 import { LogoIcon } from './icons';
+import Link from 'next/link';
+import { Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 
 export function SiteFooter() {
   return (
-    <footer className="border-t">
-      <div className="container py-8">
-        <div className="flex flex-col items-center justify-center gap-4 md:flex-row md:justify-between">
-          <div className="flex items-center space-x-2">
-            <LogoIcon className="h-6 w-6" />
-            <span className="font-bold font-headline">ZeroCommerce Lite</span>
+    <footer className="border-t bg-secondary/50">
+      <div className="container py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {/* Company Info */}
+          <div className="md:col-span-1">
+            <div className="flex items-center space-x-2 mb-4">
+              <LogoIcon className="h-8 w-8 text-primary" />
+              <span className="font-bold font-headline text-xl">ZeroCommerce Lite</span>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Curated essentials for a mindful, modern life.
+            </p>
           </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="font-headline text-lg mb-4">Quick Links</h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/about" className="text-muted-foreground hover:text-primary">About Us</Link></li>
+              <li><Link href="/contact" className="text-muted-foreground hover:text-primary">Contact</Link></li>
+              <li><Link href="#" className="text-muted-foreground hover:text-primary">FAQ</Link></li>
+              <li><Link href="#" className="text-muted-foreground hover:text-primary">Shipping & Returns</Link></li>
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h4 className="font-headline text-lg mb-4">Contact Us</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>support@zerocommerce.lite</li>
+              <li>+1 (234) 567-890</li>
+              <li>123 Minimalist Lane, Simple City</li>
+            </ul>
+          </div>
+          
+          {/* Social Media & Payment */}
+          <div>
+            <h4 className="font-headline text-lg mb-4">Follow Us</h4>
+            <div className="flex space-x-4 mb-6">
+                <Link href="#" className="text-muted-foreground hover:text-primary"><Facebook /></Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary"><Twitter /></Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary"><Instagram /></Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary"><Linkedin /></Link>
+            </div>
+            <h4 className="font-headline text-lg mb-4">Payment Methods</h4>
+             <div className="flex space-x-2">
+                <div className="w-10 h-6 bg-gray-300 rounded-sm"></div>
+                <div className="w-10 h-6 bg-gray-300 rounded-sm"></div>
+                <div className="w-10 h-6 bg-gray-300 rounded-sm"></div>
+            </div>
+          </div>
+        </div>
+        <div className="border-t mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between">
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} ZeroCommerce Lite. All rights reserved.
           </p>
