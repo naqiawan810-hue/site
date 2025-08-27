@@ -1,22 +1,40 @@
-import { getProductBySlug, getRelatedProducts, products } from '@/lib/products';
+import { getRelatedProducts, products } from '@/lib/products';
 import { notFound } from 'next/navigation';
 import ProductDetailView from './product-detail-view';
 import type { Metadata } from 'next';
 import { ProductCard } from '@/components/product-card';
 import { Breadcrumb } from '@/components/breadcrumb';
+import type { Product } from '@/lib/types';
+
+async function getProduct(slug: string): Promise<Product> {
+  const res = await fetch(`http://localhost:3000/api/products/${slug}`, { cache: 'no-store' });
+  if (!res.ok) {
+    notFound();
+  }
+  return res.json();
+}
+
+async function getStaticProducts(): Promise<Product[]> {
+    const res = await fetch(`http://localhost:3000/api/products`, { cache: 'no-store' });
+    if (!res.ok) {
+        return [];
+    }
+    return res.json();
+}
 
 type Props = {
   params: { slug: string };
 };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const products = await getStaticProducts();
   return products.map((product) => ({
     slug: product.slug,
   }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const product = getProductBySlug(params.slug);
+  const product = await getProduct(params.slug);
 
   if (!product) {
     return {
@@ -30,13 +48,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function ProductPage({ params }: { params: { slug: string } }) {
-  const product = getProductBySlug(params.slug);
+export default async function ProductPage({ params }: { params: { slug: string } }) {
+  const product = await getProduct(params.slug);
 
   if (!product) {
     notFound();
   }
 
+  // The related products logic can remain the same for now
   const relatedProducts = getRelatedProducts(product.category, product.id);
   
   const breadcrumbLinks = [

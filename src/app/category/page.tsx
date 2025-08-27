@@ -1,24 +1,32 @@
-'use client';
-
 import Link from 'next/link';
 import Image from 'next/image';
-import { products as allProducts } from '@/lib/products';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 
-const categoriesMap = new Map<string, {name: string; image: string; aiHint: string }>();
-allProducts.forEach(p => {
-    if (!categoriesMap.has(p.category)) {
-        categoriesMap.set(p.category, {
-            name: p.category,
-            image: p.images[0].src,
-            aiHint: p.images[0].aiHint
-        });
+interface Category {
+    name: string;
+    image: string;
+    aiHint: string;
+}
+
+async function getCategories(): Promise<Category[]> {
+    const res = await fetch(`http://localhost:3000/api/categories`, { cache: 'no-store' });
+    if (!res.ok) {
+        throw new Error('Failed to fetch categories');
     }
-});
+    const categoriesData = await res.json();
+    // In a real app, the API would return the image and AI hint.
+    // For now, we'll just use a placeholder.
+    return categoriesData.map((cat: string) => ({
+        name: cat,
+        image: `https://picsum.photos/seed/cat-${cat}/600/600`,
+        aiHint: `modern ${cat.replace('-', ' ')}`
+    }));
+}
 
-const categories = Array.from(categoriesMap.values());
 
-export default function CategoryPage() {
+export default async function CategoryPage() {
+  const categories = await getCategories();
+
   return (
     <div className="container mx-auto px-4 py-16 md:py-24">
       <header className="mb-16 text-center">
