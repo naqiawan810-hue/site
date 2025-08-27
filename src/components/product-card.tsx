@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Product } from '@/lib/types';
 import { Button } from './ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from './ui/card';
+import { Card, CardContent } from './ui/card';
 import { useCart } from '@/context/cart-context';
 import { ShoppingCart, Star } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -17,50 +17,47 @@ export function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart();
   const { toast } = useToast();
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
     addToCart(product, 1);
   };
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden transition-all duration-300 hover:shadow-lg group">
-      <CardHeader className="p-0 relative">
-        <Link href={`/product/${product.slug}`} className="block overflow-hidden">
+    <Card className="flex h-full flex-col overflow-hidden rounded-lg border-0 shadow-none transition-all duration-300 hover:shadow-lg group bg-transparent">
+      <div className="relative overflow-hidden rounded-lg">
+        <Link href={`/product/${product.slug}`}>
           <Image
             src={product.images[0].src}
             alt={product.images[0].alt}
             width={600}
             height={600}
-            className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="aspect-square w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
             data-ai-hint={product.images[0].aiHint}
           />
         </Link>
-         <Button variant="secondary" className="absolute top-3 right-3 h-auto p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-          Quick View
-        </Button>
-      </CardHeader>
-      <CardContent className="flex-1 p-4">
-        <CardTitle className="mb-1 text-lg font-headline leading-tight">
-          <Link href={`/product/${product.slug}`}>{product.name}</Link>
-        </CardTitle>
-        <div className="flex items-center gap-1">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star
-              key={i}
-              className={`h-4 w-4 ${
-                i < Math.round(product.rating) ? 'text-yellow-400 fill-yellow-400' : 'text-muted-foreground/30'
-              }`}
-            />
-          ))}
-          <span className="text-xs text-muted-foreground ml-1">({product.rating})</span>
+        <div className="absolute bottom-3 left-3 right-3 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+            <Button onClick={handleAddToCart} className="w-full">
+              <ShoppingCart className="mr-2 h-4 w-4" />
+              Add to Cart
+            </Button>
         </div>
+      </div>
+      <CardContent className="p-4 flex-1">
+        <div className='flex justify-between'>
+            <p className="text-sm text-muted-foreground capitalize">{product.category.replace('-', ' ')}</p>
+            <div className="flex items-center gap-1">
+            <Star className="h-4 w-4 text-yellow-400 fill-yellow-400" />
+            <span className="text-sm text-muted-foreground">{product.rating.toFixed(1)}</span>
+            </div>
+        </div>
+        <h3 className="mt-1 text-lg font-semibold leading-tight">
+          <Link href={`/product/${product.slug}`} className="hover:text-primary transition-colors">
+            {product.name}
+          </Link>
+        </h3>
+        <p className="mt-2 text-base font-semibold">${product.price.toFixed(2)}</p>
       </CardContent>
-      <CardFooter className="flex items-center justify-between p-4 pt-0">
-        <p className="text-lg font-semibold">${product.price.toFixed(2)}</p>
-        <Button onClick={handleAddToCart} size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-          <ShoppingCart className="mr-2 h-4 w-4" />
-          Add to Cart
-        </Button>
-      </CardFooter>
     </Card>
   );
 }

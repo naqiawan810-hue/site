@@ -26,15 +26,22 @@ export function SiteHeader() {
   const searchParams = useSearchParams();
   const { itemCount } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
+  const [isScrolled, setIsScrolled] = useState(false);
+
   const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
 
   useEffect(() => {
-    // Close mobile menu on pathname change
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 0);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname, searchParams]);
   
-  // Update search term if it changes in URL
   useEffect(() => {
     setSearchTerm(searchParams.get('search') || '');
   }, [searchParams]);
@@ -47,11 +54,9 @@ export function SiteHeader() {
     } else {
       params.delete('search');
     }
-    // if on a different page, navigate to products page to show search results
     if (pathname !== '/products') {
       router.push(`/products?${params.toString()}`);
     } else {
-      // otherwise just update the query params
       router.replace(`/products?${params.toString()}`, { scroll: false });
     }
   };
@@ -65,28 +70,30 @@ export function SiteHeader() {
     if (href === '/products' && isProductsPage) isActive = true;
     if (href === '/category' && isCategoryPage) isActive = true;
 
-    return cn('transition-colors hover:text-foreground/80', {
-      'text-foreground': isActive,
-      'text-foreground/60': !isActive,
-    });
+    return cn(
+      'transition-colors hover:text-primary',
+      isActive ? 'text-primary font-semibold' : 'text-muted-foreground'
+    );
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center">
-        {/* Mobile Menu & Logo */}
+    <header className={cn(
+      'sticky top-0 z-50 w-full transition-all duration-300',
+      isScrolled ? 'border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60' : 'bg-transparent'
+    )}>
+      <div className="container flex h-20 items-center">
         <div className="flex items-center md:hidden">
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" className="mr-2 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0">
-                  <Menu className="h-5 w-5" />
+                  <Menu className="h-6 w-6" />
                   <span className="sr-only">Toggle Menu</span>
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="pr-0">
                 <Link href="/" className="mr-6 flex items-center space-x-2">
                     <LogoIcon className="h-6 w-6" />
-                    <span className="font-bold font-headline">ZeroCommerce Lite</span>
+                    <span className="font-bold font-headline text-lg">ZeroCommerce Lite</span>
                 </Link>
                 <div className="my-4 h-px w-full bg-border" />
                 <div className="flex flex-col space-y-4">
@@ -94,7 +101,7 @@ export function SiteHeader() {
                     <Link
                         key={href+label}
                         href={href}
-                        className={`text-lg ${getLinkClass(href) === 'text-foreground' ? 'text-foreground font-semibold' : 'text-muted-foreground'}`}
+                        className={`text-lg ${getLinkClass(href).includes('text-primary') ? 'text-primary font-semibold' : 'text-muted-foreground'}`}
                     >
                         {label}
                     </Link>
@@ -104,15 +111,14 @@ export function SiteHeader() {
             </Sheet>
             <Link href="/" className="flex items-center space-x-2">
               <LogoIcon className="h-6 w-6" />
-              <span className="font-bold font-headline">ZeroCommerce Lite</span>
+              <span className="font-bold font-headline text-lg">ZeroCommerce Lite</span>
             </Link>
         </div>
         
-        {/* Desktop Logo & Nav */}
-        <div className="mr-4 hidden md:flex">
+        <div className="mr-8 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <LogoIcon className="h-6 w-6" />
-            <span className="hidden font-bold sm:inline-block font-headline">ZeroCommerce Lite</span>
+            <span className="hidden font-bold sm:inline-block font-headline text-lg">ZeroCommerce Lite</span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
             {navLinks.map(({ href, label }) => (
@@ -123,8 +129,7 @@ export function SiteHeader() {
           </nav>
         </div>
 
-        {/* Search Bar */}
-        <div className="flex flex-1 items-center justify-center md:justify-center">
+        <div className="flex flex-1 items-center justify-end md:justify-center">
           <div className="w-full max-w-sm">
              <form onSubmit={handleSearch}>
               <div className="relative">
@@ -132,7 +137,7 @@ export function SiteHeader() {
                 <Input
                   type="search"
                   placeholder="Search products..."
-                  className="w-full pl-9 h-10"
+                  className="w-full rounded-full bg-secondary pl-9 h-10 border-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -141,8 +146,7 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* Right side icons */}
-        <div className="flex items-center justify-end space-x-2 md:space-x-4">
+        <div className="flex items-center justify-end space-x-2 md:space-x-4 ml-4">
           <div className="hidden md:flex items-center space-x-2 text-sm font-medium">
              <Link href="#" className={getLinkClass('/login')}>Login</Link>
              <span className="text-foreground/30">/</span>

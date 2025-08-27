@@ -1,10 +1,9 @@
-
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Award, Leaf, Lightbulb, Users, Heart, ShoppingBag } from 'lucide-react';
+import { Award, Leaf, Lightbulb, Users, Heart, ShoppingBag, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -32,8 +31,7 @@ const values = [
 export default function AboutPage() {
   return (
     <div className="bg-background text-foreground">
-      {/* Hero Section */}
-      <section className="relative h-[50vh] flex items-center justify-center text-center text-white">
+      <section className="relative h-[60vh] flex items-center justify-center text-center text-white">
         <Image
           src="https://picsum.photos/seed/about-hero/1920/1080"
           alt="Abstract minimalist background"
@@ -42,19 +40,18 @@ export default function AboutPage() {
           data-ai-hint="abstract minimalist"
           priority
         />
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="relative z-10 p-4">
-          <h1 className="font-headline text-5xl md:text-7xl mb-4">Less, but better.</h1>
-          <p className="text-xl md:text-2xl opacity-90 max-w-2xl mx-auto">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/20" />
+        <div className="relative z-10 p-4 max-w-3xl">
+          <h1 className="text-5xl md:text-7xl font-bold mb-4">Less, but better.</h1>
+          <p className="text-xl md:text-2xl opacity-90">
             Discover a more intentional way of living with thoughtfully designed products for your home and life.
           </p>
         </div>
       </section>
 
-      {/* Our Story Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-20 md:py-32">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
             <div className="overflow-hidden rounded-lg shadow-lg">
                 <Image
                     src="https://picsum.photos/seed/founder/800/900"
@@ -66,8 +63,8 @@ export default function AboutPage() {
                 />
             </div>
             <div>
-              <h2 className="font-headline text-4xl md:text-5xl mb-6">Our Story</h2>
-              <div className="space-y-6 text-muted-foreground text-lg">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">Our Story</h2>
+              <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
                 <p>
                   ZeroCommerce Lite was born from a simple idea: that the items we bring into our lives should be beautiful, functional, and mindful. In a world of endless consumption, we felt a calling to curate a collection that prioritizes quality over quantity.
                 </p>
@@ -83,18 +80,17 @@ export default function AboutPage() {
         </div>
       </section>
       
-      {/* Mission & Values Section */}
-      <section className="py-16 md:py-24 bg-secondary/50">
+      <section className="py-20 md:py-32 bg-secondary">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="font-headline text-4xl md:text-5xl mb-4">Our Mission</h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Our Mission</h2>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-16">
             To inspire a more intentional life by providing high-quality, sustainable, and beautifully designed products that bring joy and simplicity to everyday moments.
           </p>
           <div className="grid sm:grid-cols-1 md:grid-cols-3 gap-12">
             {values.map((value) => (
               <div key={value.title} className="flex flex-col items-center">
                 {value.icon}
-                <h3 className="font-headline text-2xl my-4">{value.title}</h3>
+                <h3 className="text-2xl my-4 font-semibold">{value.title}</h3>
                 <p className="text-muted-foreground">{value.description}</p>
               </div>
             ))}
@@ -102,23 +98,22 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-20 md:py-32">
         <div className="container mx-auto px-4 text-center">
-            <h2 className="font-headline text-4xl md:text-5xl mb-12">Meet Our Founder</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-12 tracking-tight">Meet Our Founder</h2>
             <div className="max-w-md mx-auto">
-                <Card>
-                    <CardContent className="p-6">
+                <Card className="text-left">
+                    <CardContent className="p-8">
                         <Image 
                             src="https://picsum.photos/seed/team1/400/400"
                             alt="Jane Doe, Founder"
-                            width={150}
-                            height={150}
-                            className="rounded-full mx-auto mb-4"
+                            width={120}
+                            height={120}
+                            className="rounded-full float-left mr-6 mb-4"
                             data-ai-hint="professional headshot"
                         />
-                        <h3 className="font-headline text-2xl">Jane Doe</h3>
-                        <p className="text-primary font-semibold mb-2">Founder & CEO</p>
+                        <h3 className="text-2xl font-bold">Jane Doe</h3>
+                        <p className="text-primary font-semibold mb-3">Founder & CEO</p>
                         <p className="text-muted-foreground">
                             Jane is a passionate designer and advocate for sustainable living. She founded ZeroCommerce Lite to share her love for minimalist aesthetics and conscious consumerism with the world.
                         </p>
@@ -128,29 +123,27 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Social Proof Section */}
-      <section className="py-16 md:py-24 bg-secondary/50">
+      <section className="py-20 md:py-32 bg-secondary">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="font-headline text-4xl md:text-5xl mb-12">Recognized for Our Commitment</h2>
+          <h2 className="text-4xl md:text-5xl font-bold mb-12 tracking-tight">Recognized for Our Commitment</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center text-muted-foreground">
             <div className="text-center">
-                <Award className="h-12 w-12 mx-auto mb-2 text-primary" />
+                <Award className="h-12 w-12 mx-auto mb-4 text-primary" />
                 <p className="font-semibold">Eco-Excellence Award 2023</p>
             </div>
-            <p className="text-2xl font-bold font-headline">Design Weekly</p>
-            <p className="text-2xl font-bold font-headline">Minimalist Mag</p>
+            <p className="text-3xl font-bold tracking-tight">Design Weekly</p>
+            <p className="text-3xl font-bold tracking-tight">Minimalist Mag</p>
             <div className="text-center">
-                <Users className="h-12 w-12 mx-auto mb-2 text-primary" />
+                <Users className="h-12 w-12 mx-auto mb-4 text-primary" />
                 <p className="font-semibold">50,000+ Happy Customers</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 text-center">
+      <section className="py-24 text-center">
         <div className="container mx-auto px-4">
-          <h2 className="font-headline text-3xl md:text-4xl mb-4">Ready to Live More Intentionally?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight">Ready to Live More Intentionally?</h2>
           <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
             Explore our curated collection and find the perfect pieces to simplify and beautify your life.
           </p>

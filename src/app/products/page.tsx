@@ -55,7 +55,6 @@ export default function ProductsPage() {
         break;
       case 'relevance':
       default:
-        // Default sorting is by relevance (ID in this case)
         break;
     }
     return filtered;
@@ -69,17 +68,18 @@ export default function ProductsPage() {
   };
   
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="container mx-auto px-4 py-16 md:py-24">
         <header className="mb-12 text-center">
-            <h1 className="font-headline text-4xl md:text-6xl mb-2">Our Products</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Our Products</h1>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
                 Explore our collection of thoughtfully designed products for a modern lifestyle.
             </p>
         </header>
 
-        <div className="mb-8 grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
+        <div className="mb-12 p-6 rounded-lg border bg-card">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
             <div className="col-span-1 md:col-span-1">
-              <Label htmlFor="category-select" className="text-sm font-medium">Category</Label>
+              <Label htmlFor="category-select" className="text-sm font-medium mb-2 block">Category</Label>
               <Select value={category} onValueChange={setCategory}>
                 <SelectTrigger id="category-select" className="w-full">
                   <SelectValue placeholder="Select a category" />
@@ -92,7 +92,7 @@ export default function ProductsPage() {
               </Select>
             </div>
             <div className="col-span-1 md:col-span-2">
-              <Label htmlFor="price-slider" className="text-sm font-medium">
+              <Label htmlFor="price-slider" className="text-sm font-medium mb-2 block">
                 Max Price: ${displayPrice.toFixed(2)}
               </Label>
               <Slider
@@ -104,7 +104,7 @@ export default function ProductsPage() {
               />
             </div>
             <div className="col-span-1 md:col-span-1">
-              <Label htmlFor="sort-by" className="text-sm font-medium">Sort by</Label>
+              <Label htmlFor="sort-by" className="text-sm font-medium mb-2 block">Sort by</Label>
               <Select value={sortBy} onValueChange={setSortBy}>
                 <SelectTrigger id="sort-by" className="w-full">
                   <SelectValue placeholder="Sort by" />
@@ -119,18 +119,19 @@ export default function ProductsPage() {
               </Select>
             </div>
           </div>
+        </div>
 
           {filteredAndSortedProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
               {filteredAndSortedProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
           ) : (
-            <div className="text-center py-16">
-              <h2 className="font-headline text-2xl mb-2">No Products Found</h2>
+            <div className="text-center py-20">
+              <h2 className="text-2xl font-semibold mb-2">No Products Found</h2>
               <p className="text-muted-foreground">
-                Try adjusting your filters or search term.
+                Try adjusting your filters or search term to find what you're looking for.
               </p>
             </div>
           )}

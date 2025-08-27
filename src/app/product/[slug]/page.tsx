@@ -4,7 +4,6 @@ import ProductDetailView from './product-detail-view';
 import type { Metadata } from 'next';
 import { ProductCard } from '@/components/product-card';
 import { Breadcrumb } from '@/components/breadcrumb';
-import type { Product } from '@/lib/types';
 
 type Props = {
   params: { slug: string };
@@ -48,24 +47,24 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   ];
 
   return (
-    <div>
-      <div className="container mx-auto px-4 py-6">
+    <div className="bg-background">
+      <div className="container mx-auto px-4 py-8">
         <Breadcrumb links={breadcrumbLinks} />
       </div>
 
       <ProductDetailView product={product} />
       
       {relatedProducts.length > 0 && (
-        <div className="bg-secondary/50 py-16">
+        <section className="bg-secondary py-20 md:py-24">
           <div className="container mx-auto px-4">
-            <h2 className="font-headline text-3xl mb-8 text-center">Customers Also Viewed</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <h2 className="text-3xl font-bold mb-12 text-center tracking-tight">Customers Also Viewed</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
               {relatedProducts.map(p => (
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>
           </div>
-        </div>
+        </section>
       )}
     </div>
   );
