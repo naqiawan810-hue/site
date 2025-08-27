@@ -32,7 +32,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Shop by Category</h2>
             <p className="mt-4 text-lg text-muted-foreground">Find what you need in our curated collections.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
             {featuredCategories.map((cat) => (
               <Link key={cat.name} href={`/products?category=${cat.name}`} className="group block text-center">
                 <div className="overflow-hidden rounded-lg mb-4 aspect-square">
@@ -71,7 +71,7 @@ export default function Home() {
             </p>
           </header>
       
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
             {products.slice(0, 8).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
