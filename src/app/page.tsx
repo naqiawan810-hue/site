@@ -17,10 +17,8 @@ export default function Home() {
   const [products] = useState<Product[]>(getProducts());
 
   const featuredCategories = [
-    { name: 'kitchen', image: 'https://picsum.photos/seed/cat-kitchen/400/400', aiHint: 'modern kitchen' },
-    { name: 'office', image: 'https://picsum.photos/seed/cat-office/400/400', aiHint: 'home office' },
-    { name: 'home-decor', image: 'https://picsum.photos/seed/cat-decor/400/400', aiHint: 'stylish home decor' },
-    { name: 'living-room', image: 'https://picsum.photos/seed/cat-living/400/400', aiHint: 'cozy living room' },
+    { name: 'watches', image: 'https://picsum.photos/seed/cat-watches/400/400', aiHint: 'luxury watches' },
+    { name: 'perfume', image: 'https://picsum.photos/seed/cat-perfume/400/400', aiHint: 'elegant perfume' },
   ];
 
   return (
@@ -33,7 +31,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Shop by Category</h2>
             <p className="mt-4 text-lg text-muted-foreground">Find what you need in our curated collections.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             {featuredCategories.map((cat) => (
               <Link key={cat.name} href={`/products?category=${cat.name}`} className="group block text-center">
                 <div className="overflow-hidden rounded-lg mb-4 aspect-square">
