@@ -54,7 +54,7 @@ export default function CheckoutPage() {
     const onSubmit: SubmitHandler<FormValues> = (data) => {
         // In a real app, you would not expose your phone number like this.
         // You would send this data to a server, which then uses the WhatsApp Business API.
-        const WABusinessNumber = '1234567890'; // IMPORTANT: Replace with your WhatsApp Business number
+        const WABusinessNumber = '923302546767'; // IMPORTANT: Replace with your WhatsApp Business number
 
         let message = `*New COD Order Received*\n\n`;
         message += `*Customer Details:*\n`;
