@@ -129,8 +129,10 @@ export default function CheckoutPage() {
                                         <span>${grandTotal.toFixed(2)}</span>
                                     </div>
                                 </div>
-                                <Button className="w-full mt-6" size="lg">
+                                <Button asChild className="w-full mt-6" size="lg">
+                                  <Link href="/">
                                     Place Order <ArrowRight className="ml-2 h-5 w-5" />
+                                  </Link>
                                 </Button>
                                 <p className="text-xs text-muted-foreground text-center mt-4">By placing your order, you agree to our terms and conditions.</p>
                             </CardContent>
