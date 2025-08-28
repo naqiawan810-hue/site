@@ -18,10 +18,10 @@ export function SiteFooter() {
               Curated essentials for a mindful, modern life. High-quality, sustainable products for a better way of living.
             </p>
             <div className="flex space-x-4 mt-6">
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Facebook size={20} /></a>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Twitter size={20} /></a>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Instagram size={20} /></a>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Linkedin size={20} /></a>
+                <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors"><Facebook size={20} /></a>
+                <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors"><Twitter size={20} /></a>
+                <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors"><Instagram size={20} /></a>
+                <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors"><Linkedin size={20} /></a>
             </div>
           </div>
           

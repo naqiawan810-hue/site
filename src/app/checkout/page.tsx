@@ -1,15 +1,13 @@
 
 'use client';
 
-import { Metadata } from 'next';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { CreditCard, Lock, ArrowRight } from 'lucide-react';
+import { Lock, ArrowRight } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { useCart } from '@/context/cart-context';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -71,7 +69,7 @@ export default function CheckoutPage() {
         const whatsappUrl = `https://wa.me/${WABusinessNumber}?text=${encodeURIComponent(message)}`;
 
         // Open WhatsApp in a new tab
-        window.open(whatsappUrl, '_blank');
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         
         // Clear the cart and redirect the user
         clearCart();

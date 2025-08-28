@@ -8,11 +8,26 @@ import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://zerocommerce-lite.app'),
   title: {
-    default: 'ZeroCommerce Lite',
-    template: `%s - ZeroCommerce Lite`,
+    default: 'ZeroCommerce Lite - High-Quality Replica Watches & Perfumes',
+    template: `%s | ZeroCommerce Lite`,
   },
-  description: 'A modern e-commerce platform with a clean, minimalist design.',
+  description: 'Discover premium master replica watches and luxury perfumes. We offer high-quality, elegant products with a focus on craftsmanship and affordability. Cash on delivery available in Pakistan.',
+  keywords: ['replica watches', 'master replica', 'luxury perfume', 'e-commerce', 'cash on delivery', 'pakistan', 'rolex replica'],
+  openGraph: {
+    title: 'ZeroCommerce Lite - Premium Replicas',
+    description: 'High-quality replica watches and perfumes at affordable prices.',
+    url: 'https://zerocommerce-lite.app',
+    siteName: 'ZeroCommerce Lite',
+    locale: 'en_US',
+    type: 'website',
+  },
+   twitter: {
+    card: 'summary_large_image',
+    title: 'ZeroCommerce Lite - Premium Replicas',
+    description: 'High-quality replica watches and perfumes at affordable prices.',
+  },
 };
 
 export default function RootLayout({
