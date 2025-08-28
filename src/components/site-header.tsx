@@ -11,6 +11,7 @@ import { useCart } from '@/context/cart-context';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from './theme-toggle';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -147,22 +148,18 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center justify-end space-x-2 md:space-x-4 ml-4">
-          <div className="hidden md:flex items-center space-x-2 text-sm font-medium">
-             <Link href="#" className={getLinkClass('/login')}>Login</Link>
-             <span className="text-foreground/30">/</span>
-             <Link href="#" className={getLinkClass('/register')}>Register</Link>
-          </div>
-          <CartSheet>
-            <Button variant="ghost" className="relative h-9 w-9 p-0">
-              <ShoppingCart className="h-5 w-5" />
-              {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                  {itemCount}
-                </span>
-              )}
-              <span className="sr-only">Open cart</span>
-            </Button>
-          </CartSheet>
+            <ThemeToggle />
+            <CartSheet>
+                <Button variant="ghost" className="relative h-9 w-9 p-0">
+                <ShoppingCart className="h-5 w-5" />
+                {itemCount > 0 && (
+                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                    {itemCount}
+                    </span>
+                )}
+                <span className="sr-only">Open cart</span>
+                </Button>
+            </CartSheet>
         </div>
       </div>
     </header>
