@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Mail, Phone, HelpCircle } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -15,25 +16,21 @@ export const metadata: Metadata = {
 
 const faqItems = [
     {
+        question: "Are your watches authentic?",
+        answer: "We specialize in high-quality master replicas, which are crafted to be visually and functionally identical to the original models. We are transparent about the nature of our products. You can read more in our Terms of Service."
+    },
+    {
         question: "What is your return policy?",
-        answer: "We offer a 30-day return policy for unused items in their original packaging. Please visit our returns page for more detailed information and to initiate a return."
+        answer: "We offer a 7-day return policy for items that are defective or not as described. Please visit our Terms of Service for more detailed information and to initiate a return."
     },
     {
         question: "How do I track my order?",
-        answer: "Once your order has shipped, you will receive an email with a tracking number and a link to the carrier's website where you can track your package."
+        answer: "Once your order has shipped, you will receive an email and a message on WhatsApp with a tracking number and a link to the carrier's website where you can track your package."
     },
     {
         question: "Do you ship internationally?",
-        answer: "Yes, we ship to most countries worldwide. Shipping costs and delivery times vary depending on the destination. Please proceed to checkout to see the options for your country."
+        answer: "Currently, we only ship within Pakistan. We are working on expanding our shipping options to other countries in the future."
     },
-    {
-        question: "What materials do you use?",
-        answer: "We are committed to sustainability and use eco-friendly materials like organic cotton, recycled glass, and sustainable bamboo. You can find specific material information on each product page."
-    },
-    {
-        question: "How can I contact customer support?",
-        answer: "You can reach our customer support team by emailing us at support@zerocommerce.lite, calling us at +1 (234) 567-890, or by filling out the contact form on this page."
-    }
 ]
 
 export default function ContactPage() {
@@ -63,10 +60,10 @@ export default function ContactPage() {
                             <Phone className="h-6 w-6 text-primary" />
                         </div>
                         <div>
-                            <h3 className="text-xl font-semibold">Phone</h3>
-                            <p className="text-muted-foreground">Mon-Fri from 9am to 5pm EST.</p>
-                            <a href="tel:+1234567890" className="text-primary hover:underline font-medium mt-1 inline-block">
-                                +1 (234) 567-890
+                            <h3 className="text-xl font-semibold">Phone / WhatsApp</h3>
+                            <p className="text-muted-foreground">Mon-Fri from 9am to 5pm PKT.</p>
+                            <a href="tel:+923302546767" className="text-primary hover:underline font-medium mt-1 inline-block">
+                                +92 330 2546767
                             </a>
                         </div>
                     </div>
@@ -111,8 +108,8 @@ export default function ContactPage() {
                                     <SelectContent>
                                         <SelectItem value="general">General Inquiry</SelectItem>
                                         <SelectItem value="support">Product Support</SelectItem>
-                                        <SelectItem value="returns">Returns</SelectItem>
-                                        <SelectItem value="wholesale">Wholesale</SelectItem>
+                                        <SelectItem value="returns">Returns \u0026 Exchanges</SelectItem>
+                                        <SelectItem value="order_status">Order Status</SelectItem>
                                         <SelectItem value="other">Other</SelectItem>
                                     </SelectContent>
                                 </Select>
@@ -159,7 +156,7 @@ export default function ContactPage() {
           </div>
           <div className="text-center mt-16">
             <Button variant="outline" asChild>
-                <a href="#">View Full FAQ Page</a>
+                <Link href="/faq">View Full FAQ Page</Link>
             </Button>
           </div>
         </div>
