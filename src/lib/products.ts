@@ -109,6 +109,90 @@ export const products: Product[] = [
     rating: 4.8,
   },
   {
+    id: '15',
+    slug: 'aviator-pilot-watch',
+    name: 'Aviator Pilot Watch',
+    description: 'Designed for the skies, the Aviator Pilot Watch features a large, easy-to-read dial with bold numerals and luminous hands for optimal visibility. The robust stainless steel case houses a precision quartz movement, and the riveted leather strap harks back to early aviation heritage. A true pilot\'s companion, it combines functionality with classic aeronautical style.',
+    price: 299.99,
+    category: 'watches',
+    images: [
+      { src: 'https://picsum.photos/seed/watch13/600/600', alt: 'Aviator pilot watch', aiHint: 'pilot watch' },
+    ],
+    rating: 4.9,
+  },
+  {
+    id: '16',
+    slug: 'skeleton-automatic-watch',
+    name: 'Skeleton Automatic Watch',
+    description: 'A masterpiece of mechanical artistry, the Skeleton Automatic Watch showcases the intricate workings of its self-winding movement through a stunning exhibition dial. The complex interplay of gears and springs is a mesmerizing sight, housed within a polished case and protected by a sapphire crystal. This watch is for the true connoisseur who appreciates the art of watchmaking.',
+    price: 650.00,
+    category: 'watches',
+    images: [
+      { src: 'https://picsum.photos/seed/watch14/600/600', alt: 'Skeleton automatic watch', aiHint: 'skeleton watch' },
+    ],
+    rating: 4.8,
+  },
+  {
+    id: '17',
+    slug: 'diver-pro-300m',
+    name: 'Diver Pro 300M',
+    description: 'Built to explore the depths, the Diver Pro 300M is a professional-grade diving watch with a water resistance of 300 meters. It features a helium escape valve, a unidirectional rotating bezel for tracking dive time, and a screw-down crown for maximum water protection. The bold, luminous markers ensure readability in the darkest underwater environments.',
+    price: 499.00,
+    category: 'watches',
+    images: [
+      { src: 'https://picsum.photos/seed/watch15/600/600', alt: 'Diver Pro 300M watch', aiHint: 'diver watch' },
+    ],
+    rating: 4.9,
+  },
+  {
+    id: '18',
+    slug: 'elegant-dress-watch',
+    name: 'Elegant Dress Watch',
+    description: 'The epitome of formal sophistication, this Elegant Dress Watch features an ultra-slim case, a minimalist silver-sunray dial, and a sleek mesh bracelet. Its refined design exudes confidence and class, making it the perfect final touch for any black-tie affair or formal gathering. A timeless piece for the discerning gentleman.',
+    price: 220.00,
+    category: 'watches',
+    images: [
+      { src: 'https://picsum.photos/seed/watch16/600/600', alt: 'Elegant dress watch', aiHint: 'dress watch' },
+    ],
+    rating: 4.7,
+  },
+  {
+    id: '19',
+    slug: 'racing-chronograph-red',
+    name: 'Racing Chronograph Red',
+    description: 'Inspired by the world of motorsport, this Racing Chronograph features a bold red-accented dial, a tachymeter scale for measuring speed, and perforated leather strap for comfort and breathability. It’s a high-octane timepiece that captures the thrill of the race, perfect for those with a passion for speed and precision.',
+    price: 350.00,
+    category: 'watches',
+    images: [
+      { src: 'https://picsum.photos/seed/watch17/600/600', alt: 'Racing chronograph with red accents', aiHint: 'racing watch' },
+    ],
+    rating: 4.8,
+  },
+  {
+    id: '20',
+    slug: 'smart-watch-pro',
+    name: 'Smart Watch Pro',
+    description: 'Stay connected and track your fitness with the Smart Watch Pro. Featuring a vibrant AMOLED display, heart rate monitoring, GPS, and seamless smartphone integration, it’s the ultimate wearable tech. Customize your watch face and receive notifications right on your wrist. It’s technology and style, perfectly blended.',
+    price: 275.00,
+    category: 'watches',
+    images: [
+      { src: 'https://picsum.photos/seed/watch18/600/600', alt: 'Smart Watch Pro displaying apps', aiHint: 'smartwatch' },
+    ],
+    rating: 4.6,
+  },
+  {
+    id: '21',
+    slug: 'bamboo-case-watch',
+    name: 'Bamboo Case Watch',
+    description: 'Embrace natural elegance with this unique watch featuring a case and dial crafted from sustainable bamboo. Each watch has a unique wood grain, making it a one-of-a-kind piece. Lightweight and eco-friendly, it’s a stylish statement of your commitment to sustainability.',
+    price: 95.00,
+    category: 'watches',
+    images: [
+      { src: 'https://picsum.photos/seed/watch19/600/600', alt: 'Eco-friendly bamboo case watch', aiHint: 'bamboo watch' },
+    ],
+    rating: 4.5,
+  },
+  {
     id: '7',
     slug: 'ocean-breeze-eau-de-parfum',
     name: 'Ocean Breeze Eau de Parfum',
@@ -181,6 +265,54 @@ export const products: Product[] = [
     ],
     rating: 4.8,
   },
+  {
+    id: '22',
+    slug: 'oud-wood-intense',
+    name: 'Oud Wood Intense',
+    description: 'A rich and powerful fragrance, Oud Wood Intense is a deep, smoky blend of rare oud wood, exotic spices, and sensual amber. This is a scent for the bold and confident, leaving a memorable and commanding impression. Perfect for special occasions where you want to stand out.',
+    price: 150.00,
+    category: 'perfume',
+    images: [
+      { src: 'https://picsum.photos/seed/perfume8/600/600', alt: 'Bottle of Oud Wood Intense', aiHint: 'oud perfume' },
+    ],
+    rating: 4.9,
+  },
+  {
+    id: '23',
+    slug: 'green-tea-and-fig-mist',
+    name: 'Green Tea & Fig Mist',
+    description: 'A light and refreshing body mist, this fragrance combines the crisp, clean notes of green tea with the sweet, earthy scent of ripe fig. It’s a revitalizing spray that’s perfect for a quick pick-me-up throughout the day, leaving a subtle and calming aroma on your skin.',
+    price: 35.00,
+    category: 'perfume',
+    images: [
+      { src: 'https://picsum.photos/seed/perfume9/600/600', alt: 'Green Tea & Fig Mist bottle', aiHint: 'body mist' },
+    ],
+    rating: 4.6,
+  },
+  {
+    id: '24',
+    slug: 'leather-and-tobacco-parfum',
+    name: 'Leather & Tobacco Parfum',
+    description: 'A rugged and masculine scent, this parfum combines the classic aromas of worn leather and sweet pipe tobacco. Notes of vanilla and spice add a touch of warmth and complexity. It’s a timeless fragrance that evokes a sense of nostalgia and sophistication.',
+    price: 125.00,
+    category: 'perfume',
+    images: [
+      { src: 'https://picsum.photos/seed/perfume10/600/600', alt: 'Leather & Tobacco parfum bottle', aiHint: 'masculine perfume' },
+    ],
+    rating: 4.8,
+  },
+  {
+    id: '25',
+    slug: 'coconut-and-hibiscus-body-spray',
+    name: 'Coconut & Hibiscus Body Spray',
+    description: 'Escape to a tropical paradise with this delightful body spray. The creamy scent of coconut is blended with the exotic floral notes of hibiscus for a fragrance that is both sweet and refreshing. A perfect holiday scent to remind you of sun-drenched beaches.',
+    price: 45.00,
+    category: 'perfume',
+    images: [
+      { src: 'https://picsum.photos/seed/perfume11/600/600', alt: 'Coconut & Hibiscus body spray', aiHint: 'tropical spray' },
+    ],
+    rating: 4.7,
+  }
 ];
 
 export function getProducts(): Product[] {
