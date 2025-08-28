@@ -25,6 +25,8 @@ export default function Home() {
     <div className="bg-background">
       <HeroSection />
 
+      <BrandLogos />
+
       <section id="featured-categories" className="py-20 md:py-32">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
@@ -60,8 +62,6 @@ export default function Home() {
           </Button>
         </div>
       </section>
-      
-      <BrandLogos />
 
       <section id="featured-products" className="py-20 md:py-32">
         <div className="container mx-auto px-4">
