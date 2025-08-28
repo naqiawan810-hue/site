@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import type { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,6 +16,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCart();
   const { toast } = useToast();
+  const router = useRouter();
 
   const handleAddToCart = () => {
     if (quantity > 0) {
@@ -25,7 +27,7 @@ export default function ProductDetailView({ product }: { product: Product }) {
   const handleBuyNow = () => {
     if (quantity > 0) {
       addToCart(product, quantity);
-      toast({ title: 'Redirecting to checkout...' });
+      router.push('/checkout');
     }
   };
 
