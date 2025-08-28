@@ -1,43 +1,16 @@
 import { ProductCard } from '@/components/product-card';
 import type { Product } from '@/lib/types';
 import { ProductsFilter } from './products-filter';
+import { products as allProducts } from '@/lib/products';
+import { getFilteredProducts } from './product-filter-logic';
 
 async function getProducts(searchParams: { [key: string]: string | string[] | undefined }): Promise<Product[]> {
-  const params = new URLSearchParams();
-  if (searchParams.category && searchParams.category !== 'all') {
-    params.append('category', searchParams.category as string);
-  }
-  if (searchParams.sort) {
-    params.append('sort', searchParams.sort as string);
-  }
-  if (searchParams.price) {
-    params.append('price', searchParams.price as string);
-  }
-   if (searchParams.search) {
-    params.append('search', searchParams.search as string);
-  }
-
-  // In a real app, you would fetch from an absolute URL.
-  // For this example, we'll fetch from the relative path.
-  // const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/products?${params.toString()}`);
-  
-  // HACK: Since we don't have the absolute URL in this environment, we'll use a placeholder.
-  // In a real app, you would replace this with the actual URL.
-  const res = await fetch(`http://localhost:3000/api/products?${params.toString()}`, { cache: 'no-store' });
-
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch products');
-  }
-  return res.json();
+    return getFilteredProducts(searchParams);
 }
 
 async function getCategories(): Promise<string[]> {
-    const res = await fetch(`http://localhost:3000/api/categories`, { cache: 'no-store' });
-    if (!res.ok) {
-        throw new Error('Failed to fetch categories');
-    }
-    return res.json();
+    const categories = Array.from(new Set(allProducts.map((p) => p.category)));
+    return categories;
 }
 
 

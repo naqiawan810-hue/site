@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
+import { products } from '@/lib/products';
+
 
 interface Category {
     name: string;
@@ -9,11 +11,7 @@ interface Category {
 }
 
 async function getCategories(): Promise<Category[]> {
-    const res = await fetch(`http://localhost:3000/api/categories`, { cache: 'no-store' });
-    if (!res.ok) {
-        throw new Error('Failed to fetch categories');
-    }
-    const categoriesData = await res.json();
+    const categoriesData = Array.from(new Set(products.map((p) => p.category)));
     // In a real app, the API would return the image and AI hint.
     // For now, we'll just use a placeholder.
     return categoriesData.map((cat: string) => ({

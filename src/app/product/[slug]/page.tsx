@@ -1,4 +1,4 @@
-import { getRelatedProducts, products } from '@/lib/products';
+import { getRelatedProducts, products, getProductBySlug } from '@/lib/products';
 import { notFound } from 'next/navigation';
 import ProductDetailView from './product-detail-view';
 import type { Metadata } from 'next';
@@ -6,20 +6,9 @@ import { ProductCard } from '@/components/product-card';
 import { Breadcrumb } from '@/components/breadcrumb';
 import type { Product } from '@/lib/types';
 
-async function getProduct(slug: string): Promise<Product> {
-  const res = await fetch(`http://localhost:3000/api/products/${slug}`, { cache: 'no-store' });
-  if (!res.ok) {
-    notFound();
-  }
-  return res.json();
-}
-
-async function getStaticProducts(): Promise<Product[]> {
-    const res = await fetch(`http://localhost:3000/api/products`, { cache: 'no-store' });
-    if (!res.ok) {
-        return [];
-    }
-    return res.json();
+async function getProduct(slug: string): Promise<Product | undefined> {
+  // Directly use the function instead of fetching
+  return getProductBySlug(slug);
 }
 
 type Props = {
@@ -27,7 +16,6 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  const products = await getStaticProducts();
   return products.map((product) => ({
     slug: product.slug,
   }));
