@@ -45,7 +45,7 @@ export function SiteFooter() {
             <div>
               <h4 className="font-headline text-base font-semibold mb-4">Legal</h4>
               <ul className="space-y-3 text-sm">
-                  <li><Link href="/terms-of-service" className="text-muted-foreground hover:text-primary transition-colors">Shipping \u0026 Returns</Link></li>
+                  <li><Link href="/terms-of-service" className="text-muted-foreground hover:text-primary transition-colors">Shipping and Returns</Link></li>
                   <li><Link href="/terms-of-service" className="text-muted-foreground hover:text-primary transition-colors">Terms of Service</Link></li>
                   <li><Link href="/privacy-policy" className="text-muted-foreground hover:text-primary transition-colors">Privacy Policy</Link></li>
               </ul>
@@ -55,7 +55,7 @@ export function SiteFooter() {
 
         <div className="border-t mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <p className="text-sm text-muted-foreground order-2 md:order-1">
-                \u0026copy; {new Date().getFullYear()} ZeroCommerce Lite. All rights reserved.
+                &copy; {new Date().getFullYear()} ZeroCommerce Lite. All rights reserved.
             </p>
             <div className="order-1 md:order-2">
                 <form className="flex w-full max-w-sm items-center space-x-2">
