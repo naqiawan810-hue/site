@@ -31,6 +31,20 @@ export const products: Product[] = [
     rating: 5.0,
   },
   {
+    id: '14',
+    slug: 'rolex-submariner-bluesy',
+    name: 'Rolex Submariner \'Bluesy\'',
+    description: 'An unmistakable icon, the Rolex Submariner "Bluesy" features a stunning combination of Oystersteel and 18 ct yellow gold. The royal blue dial, unidirectional rotatable bezel, and two-tone Oyster bracelet create a look of pure luxury and performance. A symbol of nautical excellence and timeless style, this watch is as comfortable in the deep sea as it is at a gala.',
+    price: 5712.86,
+    salePrice: 3999,
+    category: 'watches',
+    images: [
+      { src: 'https://i.imgur.com/7Sj3S3r.png', alt: 'Rolex Submariner Bluesy', aiHint: 'rolex watch blue' },
+      { src: 'https://picsum.photos/seed/rolex-bluesy-2/600/600', alt: 'Rolex Submariner Bluesy on a wrist', aiHint: 'watch wrist blue' },
+    ],
+    rating: 5.0,
+  },
+  {
     id: '2',
     slug: 'modern-digital-watch',
     name: 'Modern Digital Watch',
