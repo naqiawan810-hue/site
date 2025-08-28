@@ -17,6 +17,20 @@ export const products: Product[] = [
     rating: 4.8,
   },
   {
+    id: '13',
+    slug: 'rolex-submariner',
+    name: 'Rolex Submariner',
+    description: 'The Rolex Submariner is a line of sport watches designed for diving and known for their resistance to water and corrosion.',
+    price: 5712.86,
+    salePrice: 3999,
+    category: 'watches',
+    images: [
+      { src: 'https://i.imgur.com/gJ4wV5F.png', alt: 'Rolex Submariner', aiHint: 'rolex watch' },
+      { src: 'https://picsum.photos/seed/rolex2/600/600', alt: 'Rolex Submariner on a wrist', aiHint: 'watch wrist' },
+    ],
+    rating: 5.0,
+  },
+  {
     id: '2',
     slug: 'modern-digital-watch',
     name: 'Modern Digital Watch',

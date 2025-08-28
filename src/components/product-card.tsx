@@ -8,6 +8,7 @@ import { Card, CardContent } from './ui/card';
 import { useCart } from '@/context/cart-context';
 import { ShoppingCart, Star } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { Badge } from './ui/badge';
 
 interface ProductCardProps {
   product: Product;
@@ -36,6 +37,9 @@ export function ProductCard({ product }: ProductCardProps) {
             data-ai-hint={product.images[0].aiHint}
           />
         </Link>
+        {product.salePrice && (
+            <Badge variant="destructive" className="absolute top-3 right-3">SALE</Badge>
+        )}
         <div className="absolute bottom-3 left-3 right-3 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
             <Button onClick={handleAddToCart} className="w-full">
               <ShoppingCart className="mr-2 h-4 w-4" />
@@ -56,7 +60,16 @@ export function ProductCard({ product }: ProductCardProps) {
             {product.name}
           </Link>
         </h3>
-        <p className="mt-2 text-base font-semibold">${product.price.toFixed(2)}</p>
+        <div className="mt-2 flex items-baseline gap-2">
+            {product.salePrice ? (
+                <>
+                    <p className="text-base font-semibold text-primary">${product.salePrice.toFixed(2)}</p>
+                    <p className="text-sm font-medium text-muted-foreground line-through">${product.price.toFixed(2)}</p>
+                </>
+            ) : (
+                <p className="text-base font-semibold">${product.price.toFixed(2)}</p>
+            )}
+        </div>
       </CardContent>
     </Card>
   );

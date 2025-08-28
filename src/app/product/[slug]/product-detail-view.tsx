@@ -8,7 +8,7 @@ import { ProductImageGallery } from '@/components/product-image-gallery';
 import { useCart } from '@/context/cart-context';
 import { Separator } from '@/components/ui/separator';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Star, ShieldCheck, Truck, Package, Undo2 } from 'lucide-react';
+import { Star, ShieldCheck, Truck, Undo2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 export default function ProductDetailView({ product }: { product: Product }) {
@@ -48,7 +48,16 @@ export default function ProductDetailView({ product }: { product: Product }) {
             </div>
             <span className="text-muted-foreground text-sm">({product.rating.toFixed(1)} rating)</span>
           </div>
-          <p className="text-3xl font-semibold mb-6 text-primary">${product.price.toFixed(2)}</p>
+            <div className="flex items-baseline gap-3 mb-6">
+                {product.salePrice ? (
+                    <>
+                        <p className="text-3xl font-semibold text-primary">${product.salePrice.toFixed(2)}</p>
+                        <p className="text-xl font-medium text-muted-foreground line-through">${product.price.toFixed(2)}</p>
+                    </>
+                ) : (
+                    <p className="text-3xl font-semibold text-primary">${product.price.toFixed(2)}</p>
+                )}
+            </div>
           
           <div className="flex items-center gap-4 mb-6">
             <div className="flex items-center border rounded-md">
