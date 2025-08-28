@@ -78,7 +78,7 @@ export function ProductsFilter({ categories, maxPrice }: ProductsFilterProps) {
         </div>
         <div className="col-span-1 md:col-span-2">
           <Label htmlFor="price-slider" className="text-sm font-medium mb-2 block">
-            Max Price: ${displayPrice.toFixed(2)}
+            Max Price: PKR {displayPrice.toFixed(2)}
           </Label>
           <Slider
             id="price-slider"

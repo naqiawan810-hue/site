@@ -63,11 +63,11 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="mt-2 flex items-baseline gap-2">
             {product.salePrice ? (
                 <>
-                    <p className="text-base font-semibold text-primary">${product.salePrice.toFixed(2)}</p>
-                    <p className="text-sm font-medium text-muted-foreground line-through">${product.price.toFixed(2)}</p>
+                    <p className="text-base font-semibold text-primary">PKR {product.salePrice.toFixed(2)}</p>
+                    <p className="text-sm font-medium text-muted-foreground line-through">PKR {product.price.toFixed(2)}</p>
                 </>
             ) : (
-                <p className="text-base font-semibold">${product.price.toFixed(2)}</p>
+                <p className="text-base font-semibold">PKR {product.price.toFixed(2)}</p>
             )}
         </div>
       </CardContent>

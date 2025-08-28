@@ -35,7 +35,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
                     />
                     <div className="flex-1">
                       <h3 className="font-semibold">{product.name}</h3>
-                      <p className="text-sm text-muted-foreground">${(product.salePrice ?? product.price).toFixed(2)}</p>
+                      <p className="text-sm text-muted-foreground">PKR {(product.salePrice ?? product.price).toFixed(2)}</p>
                       <div className="mt-2 flex items-center gap-2">
                         <Input
                           type="number"
@@ -55,7 +55,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
                         </Button>
                       </div>
                     </div>
-                    <p className="font-semibold">${((product.salePrice ?? product.price) * quantity).toFixed(2)}</p>
+                    <p className="font-semibold">PKR {((product.salePrice ?? product.price) * quantity).toFixed(2)}</p>
                   </div>
                 ))}
               </div>
@@ -71,7 +71,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
           <div className="border-t p-6">
             <div className="mb-4 flex justify-between font-bold text-lg">
               <span>Total:</span>
-              <span>${cartTotal.toFixed(2)}</span>
+              <span>PKR {cartTotal.toFixed(2)}</span>
             </div>
             <div className="grid gap-2">
                 <Button asChild className="w-full">

@@ -53,11 +53,11 @@ export default function ProductDetailView({ product }: { product: Product }) {
             <div className="flex items-baseline gap-3 mb-6">
                 {product.salePrice ? (
                     <>
-                        <p className="text-3xl font-semibold text-primary">${product.salePrice.toFixed(2)}</p>
-                        <p className="text-xl font-medium text-muted-foreground line-through">${product.price.toFixed(2)}</p>
+                        <p className="text-3xl font-semibold text-primary">PKR {product.salePrice.toFixed(2)}</p>
+                        <p className="text-xl font-medium text-muted-foreground line-through">PKR {product.price.toFixed(2)}</p>
                     </>
                 ) : (
-                    <p className="text-3xl font-semibold text-primary">${product.price.toFixed(2)}</p>
+                    <p className="text-3xl font-semibold text-primary">PKR {product.price.toFixed(2)}</p>
                 )}
             </div>
           

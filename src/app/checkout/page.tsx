@@ -64,9 +64,9 @@ export default function CheckoutPage() {
 
         message += `*Order Summary:*\n`;
         cartItems.forEach(item => {
-            message += `- ${item.product.name} (x${item.quantity}) - $${((item.product.salePrice ?? item.product.price) * item.quantity).toFixed(2)}\n`;
+            message += `- ${item.product.name} (x${item.quantity}) - PKR ${((item.product.salePrice ?? item.product.price) * item.quantity).toFixed(2)}\n`;
         });
-        message += `\n*Total: $${grandTotal.toFixed(2)}* (Cash on Delivery)`;
+        message += `\n*Total: PKR ${grandTotal.toFixed(2)}* (Cash on Delivery)`;
 
         const whatsappUrl = `https://wa.me/${WABusinessNumber}?text=${encodeURIComponent(message)}`;
 
@@ -221,26 +221,26 @@ export default function CheckoutPage() {
                                         {cartItems.map(item => (
                                             <div key={item.product.id} className="flex justify-between items-center text-sm">
                                                 <span>{item.product.name} x{item.quantity}</span>
-                                                <span>${((item.product.salePrice ?? item.product.price) * item.quantity).toFixed(2)}</span>
+                                                <span>PKR {((item.product.salePrice ?? item.product.price) * item.quantity).toFixed(2)}</span>
                                             </div>
                                         ))}
                                         <Separator />
                                         <div className="flex justify-between">
                                             <span>Subtotal</span>
-                                            <span>${cartTotal.toFixed(2)}</span>
+                                            <span>PKR {cartTotal.toFixed(2)}</span>
                                         </div>
                                         <div className="flex justify-between">
                                             <span>Shipping</span>
-                                            <span>{shippingCost > 0 ? `$${shippingCost.toFixed(2)}` : 'Free'}</span>
+                                            <span>{shippingCost > 0 ? `PKR ${shippingCost.toFixed(2)}` : 'Free'}</span>
                                         </div>
                                          <div className="flex justify-between text-muted-foreground">
                                             <span>Taxes</span>
-                                            <span>{taxes > 0 ? `$${taxes.toFixed(2)}` : 'Calculated at next step'}</span>
+                                            <span>{taxes > 0 ? `PKR ${taxes.toFixed(2)}` : 'Calculated at next step'}</span>
                                         </div>
                                         <Separator />
                                         <div className="flex justify-between font-bold text-lg">
                                             <span>Total</span>
-                                            <span>${grandTotal.toFixed(2)}</span>
+                                            <span>PKR {grandTotal.toFixed(2)}</span>
                                         </div>
                                     </div>
                                     <Button type="submit" className="w-full mt-6" size="lg" disabled={cartItems.length === 0 || form.formState.isSubmitting}>
