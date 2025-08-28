@@ -48,7 +48,7 @@ export function ProductsFilter({ categories, maxPrice }: ProductsFilterProps) {
 
   useEffect(() => {
     setCategory(searchParams.get('category') || 'all');
-    setPrice(searchParams.get('price') ? Number(search_params.get('price')) : maxPrice);
+    setPrice(searchParams.get('price') ? Number(searchParams.get('price')) : maxPrice);
     setSortBy(searchParams.get('sort') || 'relevance');
   }, [searchParams, maxPrice]);
 
