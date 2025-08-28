@@ -11,6 +11,7 @@ import type { Product } from '@/lib/types';
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { ArrowRight } from 'lucide-react';
+import { BrandLogos } from '@/components/brand-logos';
 
 export default function Home() {
   const [products] = useState<Product[]>(getProducts());
@@ -62,6 +63,8 @@ export default function Home() {
         </div>
       </section>
       
+      <BrandLogos />
+
       <section id="featured-products" className="py-20 md:py-32">
         <div className="container mx-auto px-4">
           <header className="mb-16 text-center">
